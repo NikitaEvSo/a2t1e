@@ -7,8 +7,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -92,8 +94,10 @@ fun MainScreen(InnerPad: PaddingValues, model: ViewModeel, navController: NavHos
                     painter = painterResource(R.drawable.ic_menu_zoom), contentDescription = null
                 )
             }, placeholder = { Text("......") })
+            Spacer(Modifier.height(30.dp))
+
             LazyVerticalStaggeredGrid(columns = StaggeredGridCells.Fixed(2)) {
-                items(model.trips.filter { it.title.toString().contains(otfState.text.toString(), ignoreCase = true) }) {
+                items(model.trips.filter { it.title.contains(otfState.text.toString(), ignoreCase = true) }) {
                     MainCardItem(it)
                 }
             }

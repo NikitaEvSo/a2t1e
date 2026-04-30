@@ -4,16 +4,22 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.ViewModel
 import androidx.navigation.compose.NavHost
@@ -31,27 +37,31 @@ class MainActivity : ComponentActivity() {
             A2eTheme {
                 Scaffold(bottomBar = {
 
-                    BottomAppBar {
-                        Row {
+                    BottomAppBar(containerColor =Color.LightGray) {
+                        var screenSel by remember { mutableIntStateOf(1) }
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                             TextButton(
-                                onClick = { navCon.navigate("Attractions") }) {
+                                onClick = { navCon.navigate("Attractions")
+                                screenSel=0}) {
                                 Text(
                                     "Attractions",
-                                    color = if (navCon.currentDestination?.route == "Attractions") Color.Red else Color.Black
+                                    color = if (screenSel == 0) Color.Red else Color.Black
                                 )
                             }
                             TextButton(
-                                onClick = { navCon.navigate("Home") }) {
+                                onClick = { navCon.navigate("Home")
+                                screenSel = 1}) {
                                 Text(
                                     "Logo",
-                                    color = if (navCon.currentDestination?.route == "Main") Color.Red else Color.Black
+                                    color = if (screenSel == 1) Color.Red else Color.Black
                                 )
                             }
                             TextButton(
-                                onClick = { navCon.navigate("Profile") }) {
+                                onClick = { navCon.navigate("Profile")
+                                screenSel =2 }) {
                                 Text(
                                     "Profile",
-                                    color = if (navCon.currentDestination?.route == "Profile") Color.Red else Color.Black
+                                    color = if (screenSel == 2) Color.Red else Color.Black
                                 )
                             }
 

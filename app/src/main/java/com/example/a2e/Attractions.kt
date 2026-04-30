@@ -44,7 +44,7 @@ fun Attractions(InnerPad: PaddingValues, model: ViewModeel, navController: NavHo
     Box(
         Modifier
             .fillMaxSize()
-            .background(color = Color(80, 80, 80, 255))
+            .background(color = Color(201, 201, 201, 255))
             .padding(InnerPad)
     ) {
 
